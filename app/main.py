@@ -6,7 +6,9 @@ def main():
     while True:
         command = input("$ ")
         if command.strip() == "exit": break
-        print(f"{command}: command not found") 
+        if command[:len("echo ")] != "echo ":
+            print(f"{command}: command not found") 
+        else: print(command[len("echo "):])
     pass
 
 if __name__ == "__main__":
