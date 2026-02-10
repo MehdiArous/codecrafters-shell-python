@@ -24,10 +24,14 @@ def cmd_exit(*args):
 def cmd_echo(*args):
     print(" ".join(args))
 
+def cmd_pwd(*args):
+    print(os.getcwd())
+
 BUILTIN_COMMANDS = {
     "exit": cmd_exit,
     "echo": cmd_echo,
     "type": cmd_type,
+    "pwd": cmd_pwd,
 }
 
 def main():
