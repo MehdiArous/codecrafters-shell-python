@@ -29,7 +29,7 @@ def cmd_pwd(*args):
 
 def cmd_cd(*args):
     if not args: return
-    absPath = args[0]
+    absPath = os.path.abspath(args[0])
     if os.path.exists(absPath):
         os.chdir(absPath)
     else:
