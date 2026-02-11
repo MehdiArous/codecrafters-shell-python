@@ -27,11 +27,20 @@ def cmd_echo(*args):
 def cmd_pwd(*args):
     print(os.getcwd())
 
+def cmd_cd(*args):
+    if not args: return
+    absPath = args[0]
+    if os.path.exists(absPath):
+        os.chdir(absPath)
+    else:
+        print(f"cd: {absPath}: No such file or directory")
+
 BUILTIN_COMMANDS = {
     "exit": cmd_exit,
     "echo": cmd_echo,
     "type": cmd_type,
     "pwd": cmd_pwd,
+    "cd": cmd_cd,
 }
 
 def main():
