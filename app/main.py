@@ -1,4 +1,4 @@
-import sys, os
+import sys, os, readline
 import shlex, subprocess, shutil
 from contextlib import nullcontext
 from enum import Enum 
@@ -57,6 +57,22 @@ def cmd_cd(*args):
     else:
         print(f"cd: {absPath}: No such file or directory")
 
+def cmd_autoComplete(text, state):
+    options = [option for option in BUILTIN_COMMANDS if option.startswith(text)]
+    for dir in os.getenv("PATH").split(os.pathsep):
+        if not os.path.isdir(dir):
+            continue
+        for f in os.listdir(dir):
+            full_path = os.path.join(dir, f)
+            if f.startswith(text) and shutil.which(full_path):
+                options.append(f) 
+    options = set(options)
+    options = sorted(options)
+    if state >= len(options): return None 
+    match = options[state]
+    if len(options) == 1: match += " "
+    return match
+
 BUILTIN_COMMANDS = {
     "exit": cmd_exit,
     "echo": cmd_echo,
@@ -68,6 +84,8 @@ BUILTIN_COMMANDS = {
 def main():
     # TODO: Uncomment the code below to pass the first stage
     while True:
+        readline.set_completer(cmd_autoComplete)
+        readline.parse_and_bind("tab: complete")
         userInput = input("$ ")
         userCommand = shlex.shlex(userInput, posix=True)
         userCommand.whitespace_split = True
